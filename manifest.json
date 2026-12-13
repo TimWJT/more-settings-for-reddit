@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "More Settings for Reddit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Speed up Reddit videos past 2x with Shift+. / Shift+,, hide ads, app nags and menu clutter, colour-coded comment threads, block subreddits, users and words, and lighter pages.",
   "icons": {
     "48": "icon.svg",
@@ -56,9 +56,6 @@
           "none"
         ]
       }
-    },
-    "gecko_android": {
-      "strict_min_version": "142.0"
     }
   }
 }
