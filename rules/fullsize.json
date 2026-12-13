@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": { "regexSubstitution": "https://i.redd.it/\\1.\\2" }
+    },
+    "condition": {
+      "regexFilter": "^https://preview\\.redd\\.it/(?:[^/?#]*-v0-)?([a-z0-9]{8,20})\\.(jpe?g|png|gif|webp)(?:[?#].*)?$",
+      "resourceTypes": ["main_frame"]
+    }
+  }
+]

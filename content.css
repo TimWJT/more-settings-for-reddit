@@ -1,0 +1,337 @@
+/* More Settings for Reddit. Every rule only applies while its switch is on: content.js puts a
+   class on <html> for each switch (msr-hideAds, msr-threadColors, ...). Hiding is CSS only, so
+   nothing is removed from the page and nothing flickers back. */
+
+/* ---------- Clean up ---------- */
+
+/* Ads and promoted posts */
+html.msr-hideAds :is(
+  shreddit-ad-post,
+  shreddit-comments-page-ad,
+  shreddit-comment-tree-ad,
+  shreddit-sidebar-ad,
+  shreddit-post[is-promoted],
+  [id^="mosaic-conversation-ad-"],
+  reddit-pdp-right-rail-post:has(> ad-event-tracker),
+  reddit-pdp-right-rail-post[data-faceplate-tracking-context*='"promoted":true'],
+  li:has(> faceplate-loader[name^="RelatedPostAd"])
+),
+html.msr-hideAds article:has(> :is(shreddit-ad-post, shreddit-post[is-promoted])) {
+  display: none !important;
+}
+
+/* Login walls, sign-up banners and "get the app" nags */
+html.msr-hideNags :is(
+  rpl-dialog-sheet#desktop-dynamic-upsell[blocking],
+  desktop-dynamic-upsell-modal:has(#desktop-dynamic-upsell),
+  #desktop-dynamic-upsell-dialog,
+  #blocking-modal,
+  faceplate-tracker[source="xpromo"][noun="static_left_rail_banner"],
+  #credential_picker_container,
+  iframe[src*="accounts.google.com/gsi/iframe/select"],
+  #xpromo-bottom-sheet,
+  #xpromo-small-header,
+  xpromo-app-selector,
+  xpromo-top-button,
+  xpromo-new-app-selector,
+  shreddit-async-loader[bundlename="app_selector"],
+  [data-part="get-app-btn"],
+  header nav > div > span:has(#get-app),
+  rpl-modal-card:has(img[src*="desktop_blocking_upsell"])
+) {
+  display: none !important;
+}
+
+/* Reddit locks page scrolling while its login wall is open. With the wall hidden, unlock it again
+   (only while that wall is there, so real pop-ups like the image viewer still lock the page). */
+html.msr-hideNags body.rpl-scroll-lock:has(rpl-dialog-sheet#desktop-dynamic-upsell[open]) {
+  overflow: visible !important;
+}
+
+/* Games and News in the left menu */
+html.msr-hideGames :is(
+  reddit-sidebar-nav faceplate-tracker[noun^="games"],
+  reddit-sidebar-nav faceplate-tracker[noun^="games"] + hr
+),
+html.msr-hideNews :is(
+  #news-posts,
+  reddit-sidebar-nav li:has(> a[href="/news/"]),
+  reddit-sidebar-nav faceplate-tracker[noun="news"],
+  reddit-sidebar-nav a[href="/news/"]
+) {
+  display: none !important;
+}
+
+/* Top bar buttons */
+html.msr-hideCreate :is(header span[data-part="create"], header #create-post, header a[href="/submit"], header a[href="/submit/"]),
+html.msr-hideInbox :is(header span[data-part="inbox"], #notifications-inbox-button, faceplate-loader[name^="HeaderActionItemInbox_"] + div),
+html.msr-hideAdvertise :is(header span[data-part="advertise"], #advertise-button, header a[href*="ads.reddit.com"]) {
+  display: none !important;
+}
+
+/* Left menu (signed in) and the link list at the bottom of the right column (signed out). Reddit names each
+   link's tracker (about_reddit_menu, ...). Signed in it's tracker > li, signed out li > tracker, so both are hidden.
+   News and Explore signed in live in a shadow root: content.js adds a style there. content.js also marks rows by
+   their text (data-msr-hide). */
+html.msr-hideNews :is(faceplate-tracker[noun="news_menu"], li:has(> faceplate-tracker[noun="news_menu"])),
+html.msr-hideExplore :is(faceplate-tracker[noun="explore_menu"], li:has(> faceplate-tracker[noun="explore_menu"])),
+html.msr-hideStartCommunity left-nav-top-section > li[slot="sr-creation-entrypoint-experiment"],
+html.msr-hideCustomFeed reddit-sidebar-nav faceplate-tracker[noun="create_new_custom_feed"],
+html.msr-hideCustomFeed reddit-sidebar-nav faceplate-expandable-section-helper:has(faceplate-tracker[noun="multireddits_menu"]):not(:has(a[href*="/m/"])),
+html.msr-hideCustomFeed reddit-sidebar-nav faceplate-expandable-section-helper:has(faceplate-tracker[noun="multireddits_menu"]):not(:has(a[href*="/m/"])) + hr,
+html.msr-hideRedditLinks :is(faceplate-tracker, li:has(> faceplate-tracker)):is([noun="about_reddit_menu"], [noun="advertise_menu"], [noun="developer_platform_menu"], [noun="reddit_pro_menu"], [noun="help_menu"], [noun="blog_menu"], [noun="careers_menu"], [noun="press_menu"]),
+html.msr-hideRedditLinks li:has(> faceplate-tracker:is([noun="about_reddit_menu"], [noun="advertise_menu"], [noun="developer_platform_menu"], [noun="reddit_pro_menu"], [noun="help_menu"], [noun="blog_menu"], [noun="careers_menu"], [noun="press_menu"])),
+html.msr-hideBestOf :is(faceplate-tracker[noun^="rereddit"], li:has(> faceplate-tracker[noun^="rereddit"])),
+html.msr-hideLegal :is(faceplate-tracker, li:has(> faceplate-tracker)):is([noun="content_policy_menu"], [noun="privacy_policy_menu"], [noun="user_agreement_menu"], [noun="accessibility_menu"], [noun="osa_information_menu"]),
+html.msr-hideLegal li:has(> faceplate-tracker:is([noun="content_policy_menu"], [noun="privacy_policy_menu"], [noun="user_agreement_menu"], [noun="accessibility_menu"], [noun="osa_information_menu"])),
+html.msr-hideLegal :is(reddit-sidebar-nav, .legal-links) li:has(> a[href="https://redditinc.com"]),
+html.msr-hideLegal reddit-sidebar-nav > nav > div:has(> a[href="https://redditinc.com"]),
+/* the whole Resources section once all three of its groups are hidden */
+html.msr-hideRedditLinks.msr-hideBestOf.msr-hideLegal reddit-sidebar-nav > nav > nav:has(faceplate-tracker[noun="resources_menu"]),
+html.msr-hideNews [data-msr-hide~="hideNews"],
+html.msr-hideExplore [data-msr-hide~="hideExplore"],
+html.msr-hideStartCommunity [data-msr-hide~="hideStartCommunity"],
+html.msr-hideCustomFeed [data-msr-hide~="hideCustomFeed"],
+html.msr-hideRedditLinks [data-msr-hide~="hideRedditLinks"],
+html.msr-hideBestOf [data-msr-hide~="hideBestOf"],
+html.msr-hideLegal [data-msr-hide~="hideLegal"],
+html.msr-hideModRecruit [data-msr-hide~="hideModRecruit"],
+html.msr-hideModRecruit #mod-recruitment-banner,
+html.msr-hideCommunities [data-msr-hide~="hideCommunities"],
+html.msr-hideCommunities reddit-sidebar-nav faceplate-expandable-section-helper:has(#communities_section),
+html.msr-hideCommunities reddit-sidebar-nav faceplate-expandable-section-helper:has(#communities_section) ~ hr {
+  display: none !important;
+}
+
+/* Reddit Answers (AI) suggestions under posts and in search */
+html.msr-hideAnswers :is(
+  [id^="answers-suggested-queries"],
+  faceplate-loader[name^="GuidesSuggestedQueries"],
+  faceplate-tracker[noun="gen_guides_top"]
+) {
+  display: none !important;
+}
+
+/* Related posts beside and under a post */
+html.msr-hideRelated :is(
+  #pdp-right-rail-after-answers,
+  #mosaic-pdp-feed > [id$="_related"]
+) {
+  display: none !important;
+}
+
+/* "Communities you might like" boxes inside the feed */
+html.msr-hideCommunityRecs in-feed-community-recommendations {
+  display: none !important;
+}
+
+/* Award buttons */
+html.msr-hideAwards :is(award-button, shreddit-post [slot="award-button"], [slot="comment-award"]) {
+  display: none !important;
+}
+
+/* Join buttons on posts in the feed (the one on a subreddit's own page stays) */
+html.msr-hideJoin shreddit-post shreddit-join-button {
+  display: none !important;
+}
+
+/* Chat button in the top bar */
+html.msr-hideChat :is(#header-action-item-chat-button, header span[data-part="chat"]) {
+  display: none !important;
+}
+
+/* Recent posts box on the right (and its card, if nothing else is in it) */
+html.msr-hideRecentPosts :is(recent-posts, faceplate-partial[name^="ClearRecentPosts"]),
+html.msr-hideRecentPosts #right-sidebar-contents aside:has(> recent-posts):not(:has(> :not(recent-posts, faceplate-loader, faceplate-partial, shreddit-async-loader, script))) {
+  display: none !important;
+}
+
+/* Post in the middle even with the right column: an empty column of the same width goes on the left */
+@media (min-width: 1500px) {
+  html.msr-centerFeed:not(.msr-right-empty):not(.msr-rfold) #subgrid-container {
+    width: 1412px !important;
+    max-width: 100% !important;
+  }
+  html.msr-centerFeed:not(.msr-right-empty):not(.msr-rfold) .main-container {
+    grid-template-columns: minmax(0, 316px) minmax(0, 732px) 316px !important;
+    justify-content: center !important;
+  }
+  html.msr-centerFeed:not(.msr-right-empty):not(.msr-rfold) .main-container > main { grid-column: 2; grid-row: 1; }
+  html.msr-centerFeed:not(.msr-right-empty):not(.msr-rfold) .main-container > :is(#right-sidebar-container, #right-rail-entity-panel-root) { grid-column: 3; grid-row: 1; }
+}
+
+/* Community column tucked away (it floats), or nothing on the right: one column, in the middle */
+html.msr-centerFeed.msr-rfold .main-container {
+  grid-template-columns: minmax(0, 732px) !important;
+  justify-content: center !important;
+}
+html.msr-centerFeed.msr-rfold .main-container > main { grid-column: 1 !important; grid-row: 1 !important; }
+html.msr-centerFeed.msr-rfold .main-container > #right-rail-entity-panel-root { grid-column: 1 !important; grid-row: 1 !important; }
+html.msr-centerFeed.msr-rfold #subgrid-container { width: auto !important; max-width: 1120px !important; }
+
+/* Keep the empty column measurable outside the grid so late widgets can reveal it
+   without switching display off and on to test the contents. */
+html.msr-centerFeed.msr-right-empty #right-sidebar-container {
+  position: fixed !important;
+  right: 0 !important;
+  width: 316px !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+html.msr-centerFeed.msr-right-empty .main-container {
+  grid-template-columns: minmax(0, 732px) !important;
+  justify-content: center !important;
+}
+
+/* Community column, mirrored on the left menu: a thin strip down the right edge with a round button on its
+   line. Click the button to slide the panel out over the page, click again to tuck it away. It floats, so the
+   post never moves. */
+#msr-rbtn, #msr-rstrip { display: none; }
+html.msr-rfold #msr-rstrip {
+  display: block;
+  position: fixed;
+  top: var(--shreddit-header-height, 56px);
+  right: 0;
+  bottom: 0;
+  width: 32px;
+  z-index: 4;
+  border-inline-start: 1px solid var(--color-neutral-border, #3e4142);
+  pointer-events: none;
+}
+html.msr-rfold #msr-rbtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  top: calc(var(--shreddit-header-height, 56px) + 20px);
+  right: 16px;
+  z-index: 6;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--color-secondary-weak, #8ba2ad);
+  background: var(--color-neutral-background, #0e1113);
+  color: var(--color-secondary, #dbe4e9);
+  cursor: pointer;
+  box-shadow: var(--boxshadow-xs, 0 1px 2px rgb(0 0 0 / 0.3));
+  transition: right 0.18s ease;
+}
+#msr-rbtn:hover { background: var(--color-neutral-background-hover, #1a1d1f); }
+#msr-rbtn svg { width: 16px; height: 16px; }
+html.msr-rfold.msr-ropen #msr-rbtn { right: 300px; }
+html.msr-rfold #right-sidebar-container {
+  position: fixed !important;
+  top: var(--shreddit-header-height, 56px) !important;
+  right: 0 !important;
+  width: 316px !important;
+  max-width: none !important;
+  height: calc(100vh - var(--shreddit-header-height, 56px)) !important;
+  overflow-y: auto !important;
+  z-index: 5 !important;
+  padding: 16px !important;
+  box-sizing: border-box !important;
+  background: var(--color-neutral-background, #0e1113) !important;
+  border-inline-start: 1px solid var(--color-neutral-border, #3e4142) !important;
+  transform: translateX(100%);
+  transition: transform 0.18s ease;
+}
+html.msr-rfold.msr-ropen #right-sidebar-container { transform: none; }
+html.msr-rfold #right-sidebar-container > * { position: static !important; }
+
+/* Post in the middle of the screen: while the left menu is folded, the same strip is kept free on the right.
+   (With the menu open the post is centred in the space beside it, so it isn't squeezed on smaller screens.) */
+@media (min-width: 1200px) {
+  html.msr-centerFeed .grid-container.flex-nav-collapsed:not(.grid-full) {
+    padding-inline-end: var(--flex-nav-width, 32px) !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* Post size: the middle column only */
+html.msr-zoom #subgrid-container {
+  zoom: var(--msr-zoom, 1);
+}
+
+
+
+/* Home feed hidden: a short note takes its place */
+html.msr-hideHomeFeed.msr-at-home shreddit-feed,
+html.msr-hideHomeFeed.msr-at-home shreddit-gallery-carousel,
+html.msr-hideHomeFeed.msr-at-home faceplate-batch:has(shreddit-feed) {
+  display: none !important;
+}
+html.msr-hideHomeFeed.msr-at-home main::before {
+  content: "Home feed hidden by More Settings for Reddit";
+  display: block;
+  padding: 48px 16px;
+  text-align: center;
+  font-size: 15px;
+  opacity: .6;
+}
+
+/* ---------- Reading ---------- */
+
+/* Colour-coded comment threads: Reddit draws the lines with --thread-color, set per level here.
+   Set on the comment's grid (not the comment itself) so a reply's curve keeps its parent's colour. */
+html.msr-threadColors shreddit-comment[depth="0"] > details > .comment-main-grid { --thread-color: #e8676b !important; }
+html.msr-threadColors shreddit-comment[depth="1"] > details > .comment-main-grid { --thread-color: #f0a04b !important; }
+html.msr-threadColors shreddit-comment[depth="2"] > details > .comment-main-grid { --thread-color: #e8d05a !important; }
+html.msr-threadColors shreddit-comment[depth="3"] > details > .comment-main-grid { --thread-color: #7cc576 !important; }
+html.msr-threadColors shreddit-comment[depth="4"] > details > .comment-main-grid { --thread-color: #4fc1c9 !important; }
+html.msr-threadColors shreddit-comment[depth="5"] > details > .comment-main-grid { --thread-color: #6c9ff0 !important; }
+html.msr-threadColors shreddit-comment[depth="6"] > details > .comment-main-grid { --thread-color: #a585ec !important; }
+html.msr-threadColors shreddit-comment[depth="7"] > details > .comment-main-grid { --thread-color: #e27fc4 !important; }
+html.msr-threadColors shreddit-comment:not([depth="0"],[depth="1"],[depth="2"],[depth="3"],[depth="4"],[depth="5"],[depth="6"],[depth="7"]) > details > .comment-main-grid { --thread-color: #b9b9b9 !important; }
+
+/* Uncropped images: content.js sets each image's real shape; allow up to most of the screen tall */
+html.msr-uncroppedImages shreddit-post [data-msr-ratio] {
+  aspect-ratio: var(--msr-ratio) !important;
+  max-height: 85vh !important;
+}
+html.msr-uncroppedImages shreddit-post gallery-carousel {
+  --gallery-initial-height: min(85vh, 900px) !important;
+}
+
+
+
+/* Speed shown on the video (added by content.js) */
+#msr-osd {
+  position: fixed;
+  z-index: 2147483000;
+  padding: 6px 14px;
+  border-radius: 10px;
+  background: #000000b3;
+  color: #fff;
+  font: 700 20px/1.2 system-ui, sans-serif;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 0);
+  transition: opacity .15s;
+}
+#msr-osd.show { opacity: 1; }
+
+/* ---------- Blocking ---------- */
+/* Subreddit and user rules are written into a <style> by content.js; keyword matches get this attribute. */
+html.msr-on [data-msr-blocked] { display: none !important; }
+
+/* ---------- Speed-ups ---------- */
+
+/* Skip drawing posts and comments that are off-screen. The browser remembers each one's last height,
+   so the scrollbar doesn't jump. */
+html.msr-skipOffscreen shreddit-feed > article,
+html.msr-skipOffscreen shreddit-comment-tree > shreddit-comment {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 400px;
+}
+
+/* Skip animations and transitions */
+html.msr-noAnimations *,
+html.msr-noAnimations *::before,
+html.msr-noAnimations *::after {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+  scroll-behavior: auto !important;
+}

@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "More Settings for Reddit",
+  "version": "0.1.0",
+  "description": "Speed up Reddit videos past 2x with Shift+. / Shift+,, hide ads, app nags and menu clutter, colour-coded comment threads, block subreddits, users and words, and lighter pages.",
+  "icons": {
+    "48": "icon.svg",
+    "96": "icon.svg"
+  },
+  "action": {
+    "default_icon": "icon.svg",
+    "default_popup": "popup.html",
+    "default_title": "More Settings for Reddit"
+  },
+  "background": {
+    "scripts": [
+      "settings.js",
+      "background.js"
+    ]
+  },
+  "permissions": [
+    "storage",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "https://*.reddit.com/*",
+    "https://*.redd.it/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "images", "enabled": true, "path": "rules/images.json" },
+      { "id": "fullsize", "enabled": true, "path": "rules/fullsize.json" }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.reddit.com/*"
+      ],
+      "js": [
+        "settings.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "more-settings-for-reddit@timwjt",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  }
+}

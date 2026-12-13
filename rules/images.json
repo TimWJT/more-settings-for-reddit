@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        { "header": "Accept", "operation": "set", "value": "image/avif,image/webp,image/png,image/svg+xml,image/*;q=0.8,*/*;q=0.5" }
+      ]
+    },
+    "condition": {
+      "requestDomains": ["i.redd.it", "preview.redd.it", "external-preview.redd.it"],
+      "resourceTypes": ["main_frame"]
+    }
+  }
+]

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>More Settings for Reddit</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="main">
+    <header class="header">
+      <img src="icon.svg" alt="" width="46" height="46">
+      <h1>Reddit Settings</h1>
+      <button type="button" class="power icon-only" id="power" role="switch" aria-checked="true" aria-label="Everything on or off" title="Turn everything off">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v8"/><path d="M6.6 7a7.5 7.5 0 1 0 10.8 0"/></svg>
+      </button>
+    </header>
+
+    <div id="save-error" class="perm-bar" hidden>
+      <span id="save-message" role="alert"></span>
+      <button type="button" id="retry-save" class="btn primary">Retry</button>
+    </div>
+
+    <div id="off-bar" class="off-bar" hidden>
+      <span id="off-msg" role="status" aria-live="polite"></span>
+    </div>
+
+    <div id="rest">
+      <nav class="tabs" role="tablist" aria-label="Settings sections" id="tabs"></nav>
+
+      <div id="panels"></div>
+    </div>
+  </div>
+  <script src="settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
